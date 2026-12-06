@@ -448,9 +448,9 @@ def install_level(modfile: ZipFile, level_index: str) -> bool:
         for num in range(len(picture_files)):
                 # original level picture filenames are inconsistent
                 target_picture_name = level_table[level_index][LEVEL_PICTURES] + str(num+1)
-                if level_index == "USA6" and num == 1:
+                if level_index == "USAB1" and num == 1:
                         target_picture_name = "TN_US_RoofsBob2"
-                if level_index == "Antartica1" and num == 1:
+                if level_index == "AntarticaA1" and num == 1:
                         target_picture_name = "TN_AntWater2png"
                 file = picture_files[num]
                 if file:
