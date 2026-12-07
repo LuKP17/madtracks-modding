@@ -26,13 +26,13 @@ If you want to go back to the original game, simply delete the `Bin`, `Gfx` and 
 Here is an example of a Mad Tracks game `Data` folder with the mod installer script and a few mods ready to be installed.  
 As you can see from the picture above, **mods.txt** contains one mod per line.
 
-The first mod to install, **OldHunter.zip**, is a car mod. Mad Tracks doesn't support new cars or levels, so you need to specify the car or level to replace with "=". In this case, the german heavy car will be replaced (0 means heavy, 1 means light, 2 means sport).
+The first mod to install is **EnableFreeCam.zip**, which replaces a game settings file to assign working keys to the free-flying camera.
 
-Then, the car mod **OldMirage.zip** will be installed and replace the french sport car.
+The next mod to install, **OldMirage.zip**, is a car mod. Mad Tracks doesn't support new cars or levels, so you need to specify the car or level to replace with "=". In this case, the french sport car will be replaced (0 means heavy, 1 means light, 2 means sport).
 
 The last mod to install, **UKStairsUphill.zip**, is a level mod. The index of the level to replace is based on the in-game arcade screen in english. "EnglandB5" is the "Sweet tooth" level (see the image below).
 
-The last mods were disabled by putting "//" in front, which is the marker for comments. If you want to disable lots of mods, you can use block comments by putting "/\*" on a line before the mods to disable, and "\*/" on a line after these mods.
+The other mods were disabled by putting "//" in front, which is the marker for comments. If you want to disable lots of mods, you can use block comments by putting "/\*" on a line before the mods to disable, and "\*/" on a line after these mods.
 
 ![Arcade screen](images/arcade_screen.png)
 
@@ -42,7 +42,7 @@ The last mods were disabled by putting "//" in front, which is the marker for co
 
 ## Disclaimer
 
-Even if the mod installer script only works in the game `Data` folder and extract files from specific filepaths inside a mod `.zip` file, installing fan-made mods comes with a security risk.  
+Even if the mod installer script only works in the game `Data` folder and extracts files from specific filepaths inside a mod `.zip` file, installing fan-made mods comes with a security risk.  
 The mod installer is a small, unofficial tool written by a childhood fan of the game.
 
 ## License
