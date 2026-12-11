@@ -7,15 +7,17 @@ You will also find instructions on how to package your own mods that can be inst
 ## Managing mods
 
 1) Put the **mod_installer.py** file in the Steam game `Data` folder, something like `...\Steam\steamapps\common\Mad Tracks\Data`  
+Right click on the file, click "Properties" and set "Open With:" to "Python" (requires installing Python). This allows to launch the mod installer by double-clicking on it.
 
 2) Put the mods in the `Data` folder to be accessible by the mod installer script.  
 Mods have the `.zip` extension. The exception is **data.zip**, which contains the original game files and shouldn't be touched.
 
-
 3) Create a **mods.txt** file in that same folder to tell the installer which mods to install.  
 This file is a list of mods that will be installed from top to bottom. Adding or removing a mod to the game just becomes adding or removing a line in this file and launching the installer script. Mods can also be reordered and disabled.
 
-4) Execute **mod_installer.py** (requires Python), a console will show up with the installation progress and guide you if **mods.txt** is invalid.
+4) Execute **mod_installer.py**, a console will show up with the installation progress and guide you if **mods.txt** is invalid.
+
+5) Restart the game if it was open.
 
 If you want to go back to the original game, simply delete the `Bin`, `Gfx` and `Graph` subfolders. They contain all of the installed mods files.
 
@@ -26,7 +28,7 @@ If you want to go back to the original game, simply delete the `Bin`, `Gfx` and 
 Here is an example of a Mad Tracks game `Data` folder with the mod installer script and a few mods ready to be installed.  
 As you can see from the picture above, **mods.txt** contains one mod per line.
 
-The first mod to install is **EnableFreeCam.zip**, which replaces a game settings file to assign working keys to the free-flying camera.
+The first mod to install is **EnableFreeCam.zip**, which replaces a single game settings file.
 
 The next mod to install, **OldMirage.zip**, is a car mod. Mad Tracks doesn't support new cars or levels, so you need to specify the car or level to replace with "=". In this case, the french sport car will be replaced (0 means heavy, 1 means light, 2 means sport).
 
