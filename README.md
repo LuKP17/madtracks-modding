@@ -4,10 +4,15 @@ Mad Tracks has a modding-friendly feature allowing to install mods by extracting
 This project is a fan-made tool relying on this feature to easily install and manage mods for the Steam version of Mad Tracks.
 You will also find instructions on how to package your own mods that can be installed with this tool.
 
+## Requirements
+
+* Mad Tracks version Steam 2020 (older versions not tested)
+* Python (tested with Python 3.15 on Windows and Linux)
+
 ## Managing mods
 
 1) Put the **mod_installer.py** file in the Steam game `Data` folder, something like `...\Steam\steamapps\common\Mad Tracks\Data`  
-Right click on the file, click "Properties" and set "Open With:" to "Python" (requires installing Python). This allows to launch the mod installer by double-clicking on it.
+Right click on the file, click "Properties" and set "Open With:" to "Python". This allows to launch the mod installer by double-clicking on it.
 
 2) Put the mods in the `Data` folder to be accessible by the mod installer script.  
 Mods have the `.zip` extension. The exception is **data.zip**, which contains the original game files and shouldn't be touched.
