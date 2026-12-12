@@ -43,9 +43,95 @@ The other mods were disabled by putting "//" in front, which is the marker for c
 
 ![Arcade screen](images/arcade_screen.png)
 
+### Limitations
+
+Portuguese language isn't supported, level names and descriptions won't be updated. Consider switching to another language in-game.  
+Some asian languages level descriptions leave the description box when no translation is available.
+
 ## Packaging mods
 
-*Working on it!*
+You will likely create mods by working with the original game files, so create a work folder and extract the game's **data.zip** archive there.  
+A Mad Tracks mod is a single `.zip` file replicating the folder structure you get after extracting **data.zip**. Here is a breakdown of this folder structure:
+```
+Bin/Descriptors/
+    - .ini files describing a game object's properties
+Bin/Levels/
+    - .dam files with level settings and rules
+    - .gra files with AI paths data
+    - .ini files with object instances position and rotation in a level
+Bin/settings/
+    - .csv files with translations of the game strings in supported languages
+    - .ini files with car settings, miscellaneous game settings and configuration files
+Bin/universes/
+    - .ini files with world settings
+
+Gfx/Anims/Materials/
+    - .lda files with textual animation data
+Gfx/Anims/Objects/
+    - .lda files with textual animation data
+
+Gfx/Lightmaps/
+    - .dds lightmap textures
+    - .ldl files with lightmap UV mapping data
+
+Gfx/models/Anims/
+    - .lda files with textual animation data
+Gfx/models/Collision/
+    - .ldo files with binary game object data
+Gfx/models/Geometry/
+    - .ldo files with binary game object data (more than geometry data, contrary to the folder name)
+Gfx/models/Materials/
+    - .lda files with textual UV animation data
+    - .ldm files describing material properties
+Gfx/models/Particles/
+    - .ldp files describing particle properties
+
+Graph/hud/in/
+    - .png HUD textures
+Graph/hud/off/
+    - .dds or .png menu screens textures
+
+Graph/maps/High/
+    - .dds or .png files for level, world and car textures
+```
+In a lot of cases, filenames in the mod should match the original filenames to be picked up by the game.
+
+For car or level mods, the installer expects specific files to be present in the mod. Otherwise, detailed error messages will be printed with the missing or misnamed mod files.  
+
+For a car mod, the standard is to have 8 car models in `Gfx/models/Geometry/` and 8 car textures in `Graph/maps/High/` to support all teams (orange, blue, green etc...). If you don't want to make a car texture for each team color, you can provide only 1 car model/texture and let the installer duplicate the files automatically, at the cost of all teams looking the same.  
+For the car preview pictures in `Graph/hud/off/`, the filename should end with the team number ("1" for the orange team, "2" for the blue team etc...)  
+For the car settings in `Bin/settings/`, you can optionally add the following lines at the start of the `.ini` file to specify the car type:
+```
+[custom]
+CarType = 1   // 0 (heavy car), 1 (light car), or 2 (sport car)
+```
+This allows to trigger an installer warning if the car being replaced by this mod is of a different type.
+
+For a level mod, the level settings file in `Bin/Levels/` needs to be edited manually. The `[base]` section in this file determines the game rules also read by the installer to update level select screen elements. You also need to set the `ChampionType` line in the `[objectives]` section correctly. Finally, you can optionally add the following lines:
+```
+[custom]
+PlayableCars = 1   // 0 (heavy, light and sport cars), 1 (light and sport cars), 2 (sport cars only)
+Description = "English level select screen description."
+DescriptionFR = "French level select screen description."
+DescriptionPL = "Polish level select screen description."
+DescriptionDE = "German level select screen description."
+DescriptionES = "Spanish level select screen description."
+DescriptionCN = "Chinese level select screen description."
+DescriptionCNS = "Simplified chinese level select screen description."
+DescriptionJP = "Japanese level select screen description."
+DescriptionKR = "Korean level select screen description."
+DescriptionNL = "Dutch level select screen description."
+DescriptionIT = "Italian level select screen description."
+DescriptionRU = "Russian level select screen description."
+```
+For the level preview pictures in `Graph/hud/off/`, the filename should end with the picture number ("1", "2" or "3").
+
+In the end, the best way to learn how to package mods is to look at existing mods as examples.
+
+Before publishing your mod `.zip` file, make sure to:
+* give the mod a **clear and descriptive name**
+* install only your mod using the **mod_installer.py** script without errors
+* playtest the mod
 
 ## Disclaimer
 
