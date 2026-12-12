@@ -144,7 +144,8 @@ valid_files = {
         # all mod files that can be extracted
         "Bin/Descriptors/": ['.ini'],
         "Bin/Levels/": ['.dam', '.gra', '.ini'],
-        "Bin/settings/": ['.ini'],
+        "Bin/settings/": ['.csv', '.ini'],
+        "Bin/universes/": ['.ini'],
         "Gfx/Anims/Materials/": ['.lda'],
         "Gfx/Anims/Objects/": ['.lda'],
         "Gfx/Lightmaps/": ['.dds', '.ldl'],
@@ -154,7 +155,7 @@ valid_files = {
         "Gfx/models/Materials/": ['.lda', '.ldm'],
         "Gfx/models/Particles/": ['.ldp'],
         "Graph/hud/in/": ['.png'],
-        "Graph/hud/off/": ['.png'],
+        "Graph/hud/off/": ['.dds', '.png'],
         "Graph/maps/High/": ['.dds', '.png']
         }
 misc_level_files = [
@@ -310,6 +311,7 @@ def install_car(modfile: ZipFile, car_index: str) -> bool:
                         if b'cartype' in line.lower():
                                 try:
                                         mod_car_type = line.split(b'=')[1].strip()
+                                        mod_car_type = mod_car_type.split(b'//')[0].strip()
                                 except:
                                         warn.append("Invalid car type in car .ini file.")
                                 else:
@@ -495,6 +497,7 @@ def install_level(modfile: ZipFile, level_index: str) -> bool:
                         if "playablecars" in line.lower():
                                 try:
                                         num = line.split('=')[1].strip()
+                                        num = num.split('//')[0].strip()
                                         if num not in ['0', '1', '2']:
                                                 warn.append("Level playable car types in level .dam file should be 0 (all), 1 (Light/Sport) or 2 (Sport).")
                                         else:
