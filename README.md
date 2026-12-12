@@ -124,7 +124,7 @@ DescriptionNL = "Dutch level select screen description."
 DescriptionIT = "Italian level select screen description."
 DescriptionRU = "Russian level select screen description."
 ```
-For the level preview pictures in `Graph/hud/off/`, the filename should end with the picture number ("1", "2" or "3").
+For the level preview pictures in `Graph/hud/off/`, the filename should end with the picture number ("1", "2" or "3"). In the [resources](resources/) folder, you will find empty versions of the preview pictures to copy directly to your mod files.
 
 In the end, the best way to learn how to package mods is to look at existing mods as examples.
 
